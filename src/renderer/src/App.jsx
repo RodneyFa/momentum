@@ -9,10 +9,27 @@ function App() {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
   }
 
+  function addTask(title) {
+    const newTask = {
+      id: crypto.randomUUID(), title, parentId:null, done: false}
+      setTasks([...tasks, newTask])
+  }
+
   return (
      <div className="p-6">
       <h1 className="text-3xl font-bold text-purple-500">Momentum</h1>
-      <TaskTree tasks={tasks} onToggle={toggleDone} />
+
+      <input
+        className="border rounded px-2 py-1 my-4 w-64"
+        placeholder="New Task, then Enter"
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && e.target.value.trim()) {
+            addTask(e.target.value.trim())
+            e.target.value = ''
+          }
+        }}
+      />
+      <TaskTree tasks={tasks} onToggle={toggleDone} onAdd={addTask} />
     </div>
   )
 }
