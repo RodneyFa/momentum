@@ -9,9 +9,9 @@ function App() {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
   }
 
-  function addTask(title) {
+  function addTask(title, parentId = null) {
     const newTask = {
-      id: crypto.randomUUID(), title, parentId:null, done: false}
+      id: crypto.randomUUID(), title, parentId, done: false}
       setTasks([...tasks, newTask])
   }
 

@@ -1,4 +1,11 @@
-function TaskTree({ tasks,onToggle, parentId = null, depth = 0 }) {
+
+
+import React, { useState } from 'react'
+
+
+
+function TaskTree({ tasks,onToggle,onAdd, parentId = null, depth = 0 }) {
+  const [addingTo, setAddingTo] = useState(null)
   const children = tasks.filter((t) => t.parentId === parentId)
 
   return (
@@ -10,7 +17,35 @@ function TaskTree({ tasks,onToggle, parentId = null, depth = 0 }) {
             className={`cursor-pointer ${task.done ? 'line-through text-gray-400' : ''}`}>
             {task.title}
           </span>
-          <TaskTree tasks={tasks} onToggle={onToggle} parentId={task.id} depth={depth + 1} />
+          <button
+            onClick={() => setAddingTo(task.id)}
+            className="ml-2 text-gray-400 hover:text-purple-500"
+            >
+            +
+          </button>
+          {addingTo === task.id && (
+            <input
+              autoFocus
+              className="block border rounded px-2 py-1 my-1 ml-5"
+              placeholder="Subtask, then Enter"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && e.target.value.trim()) {
+                  onAdd(e.target.value.trim(), task.id)
+                  setAddingTo(null)
+                }
+               if (e.key === 'Escape') setAddingTo(null)
+              }}
+              onBlur={() => setAddingTo(null)}
+            />
+          )}
+
+          <TaskTree
+            tasks={tasks}
+            onToggle={onToggle}
+            onAdd={onAdd}
+            parentId={task.id}
+            depth={depth + 1}
+          />
         </li>
       ))}
     </ul>
