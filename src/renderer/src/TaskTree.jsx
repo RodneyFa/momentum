@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 
 
 
-function TaskTree({ tasks,onToggle,onAdd, parentId = null, depth = 0 }) {
+function TaskTree({ tasks,onToggle,onAdd, onMove, parentId = null, depth = 0 }) {
   const [addingTo, setAddingTo] = useState(null)
   const children = tasks.filter((t) => t.parentId === parentId)
 
@@ -12,22 +12,35 @@ function TaskTree({ tasks,onToggle,onAdd, parentId = null, depth = 0 }) {
     <ul>
       {children.map((task) => (
         <li key={task.id} style={{ paddingLeft: depth * 20 }}>
-          <span 
-            onClick={() => onToggle(task.id)}
-            className={`cursor-pointer ${task.done ? 'line-through text-gray-400' : ''}`}>
-            {task.title}
-          </span>
+
+              <span
+              draggable
+              onDragStart={(e) => e.dataTransfer.setData('text/plain', task.id)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                onMove(e.dataTransfer.getData('text/plain'), task.id)
+              }}
+              onClick={() => onToggle(task.id)}
+              className={`cursor-pointer ${task.done ? 'line-through text-gray-400' : ''}`}
+            >
+              {task.title}
+            </span>
+
           {tasks.some((t) => t.parentId === task.id) && (
             <span className="ml-2 text-xs text-purple-500">
               ({getProgress(tasks, task.id)}%)
             </span>
           )}
+
           <button
             onClick={() => setAddingTo(task.id)}
             className="ml-2 text-gray-400 hover:text-purple-500"
             >
             +
           </button>
+
           {addingTo === task.id && (
             <input
               autoFocus

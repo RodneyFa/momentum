@@ -21,6 +21,16 @@ function App() {
       setTasks([...tasks, newTask])
   }
 
+  function moveTask(id, newParentId) {
+  // stop a task being dropped into itself or its own subtasks
+  let p = newParentId
+  while (p) {
+    if (p === id) return
+    p = tasks.find((t) => t.id === p)?.parentId
+  }
+  setTasks(tasks.map((t) => (t.id === id ? { ...t, parentId: newParentId } : t)))
+}
+
   return (
      <div className="p-6">
       <h1 className="text-3xl font-bold text-purple-500">Momentum</h1>
@@ -35,7 +45,18 @@ function App() {
           }
         }}
       />
-      <TaskTree tasks={tasks} onToggle={toggleDone} onAdd={addTask} />
+      
+      <div
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => moveTask(e.dataTransfer.getData('text/plain'), null)}
+        className="border-2 border-dashed rounded p-2 mb-2 text-sm text-gray-400"
+      >
+        Drop here to make a main task
+      </div>
+
+      <TaskTree 
+      tasks={tasks} onToggle={toggleDone} 
+      onAdd={addTask} onMove={moveTask} />
     </div>
   )
 }
