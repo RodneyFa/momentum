@@ -1,6 +1,7 @@
 import TaskTree from './TaskTree'
 import { initialTasks } from './tasks'
 import { useState,useEffect } from 'react'
+import Dashboard from './Dashboard'
 
 function App() {
   const [tasks, setTasks] = useState(() => {
@@ -32,7 +33,10 @@ function App() {
 }
 
   return (
+    
      <div className="p-6">
+      <Dashboard tasks={tasks}
+     />
       <h1 className="text-3xl font-bold text-purple-500">Momentum</h1>
 
       <input
