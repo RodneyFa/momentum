@@ -1,10 +1,16 @@
 import TaskTree from './TaskTree'
 import { initialTasks } from './tasks'
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 
 function App() {
-  const [tasks, setTasks] = useState(initialTasks)
+  const [tasks, setTasks] = useState(() => {
+    const saved = localStorage.getItem('momentum-tasks')
+    return saved ? JSON.parse(saved) : initialTasks
+  })
 
+  useEffect(() => {
+    localStorage.setItem('momentum-tasks', JSON.stringify(tasks))
+  }, [tasks])
   function toggleDone(id) {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
   }
