@@ -9,6 +9,12 @@ function App() {
     return saved ? JSON.parse(saved) : initialTasks
   })
 
+  const [starredId, setStarredId] = useState((null))
+
+  function toggleStar(id) {
+    setStarredId(starredId === id ? null : id)
+  }
+
   useEffect(() => {
     localStorage.setItem('momentum-tasks', JSON.stringify(tasks))
   }, [tasks])
@@ -60,7 +66,8 @@ function App() {
 
       <TaskTree 
       tasks={tasks} onToggle={toggleDone} 
-      onAdd={addTask} onMove={moveTask} />
+      onAdd={addTask} onMove={moveTask} 
+      starredId={starredId} onStar={toggleStar}/>
     </div>
   )
 }

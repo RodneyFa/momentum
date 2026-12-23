@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 
 
 
-function TaskTree({ tasks,onToggle,onAdd, onMove, parentId = null, depth = 0 }) {
+function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, onMove, parentId = null, depth = 0 }) {
   const [addingTo, setAddingTo] = useState(null)
   const children = tasks.filter((t) => t.parentId === parentId)
 
@@ -34,6 +34,10 @@ function TaskTree({ tasks,onToggle,onAdd, onMove, parentId = null, depth = 0 }) 
             </span>
           )}
 
+          <button onClick={() => onStar(task.id)} className="ml-2 text-gray-400 hover:text-purple-500">
+            {starredId === task.id ? '★' : '☆'}
+          </button>
+
           <button
             onClick={() => setAddingTo(task.id)}
             className="ml-2 text-gray-400 hover:text-purple-500"
@@ -61,6 +65,9 @@ function TaskTree({ tasks,onToggle,onAdd, onMove, parentId = null, depth = 0 }) 
             tasks={tasks}
             onToggle={onToggle}
             onAdd={onAdd}
+            onStar={onStar}
+            starredId={starredId}
+            onMove={onMove}
             parentId={task.id}
             depth={depth + 1}
           />
