@@ -9,6 +9,13 @@ function App() {
     return saved ? JSON.parse(saved) : initialTasks
   })
 
+  const [starredId, setStarredId] = useState((null))
+  const [page, setPage] = useState('dashboard')
+
+  function toggleStar(id) {
+    setStarredId(starredId === id ? null : id)
+  }
+
   useEffect(() => {
     localStorage.setItem('momentum-tasks', JSON.stringify(tasks))
   }, [tasks])
@@ -35,10 +42,22 @@ function App() {
   return (
     
      <div className="p-6">
-      <Dashboard tasks={tasks}
-     />
-      <h1 className="text-3xl font-bold text-purple-500">Momentum</h1>
-
+      <div className="flex gap-2 mb-6">
+          <button onClick={() => setPage('dashboard')} className=" px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600">
+          Dashboard
+          </button>
+          <button onClick={() => setPage('tasks')} className=" px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600">
+            Tasks
+          </button>
+        </div>
+        <h1 className="text-3xl font-bold text-purple-500">Momentum</h1>
+     
+     {page === 'dashboard' ?
+      <>
+      <Dashboard tasks={tasks} starredId={starredId}/>
+      </>
+       :
+      <>
       <input
         className="border rounded px-2 py-1 my-4 w-64"
         placeholder="New Task, then Enter"
@@ -60,7 +79,10 @@ function App() {
 
       <TaskTree 
       tasks={tasks} onToggle={toggleDone} 
-      onAdd={addTask} onMove={moveTask} />
+      onAdd={addTask} onMove={moveTask} 
+      starredId={starredId} onStar={toggleStar}/>
+      </>
+      }
     </div>
   )
 }
