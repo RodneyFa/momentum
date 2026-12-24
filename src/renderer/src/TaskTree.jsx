@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 
 
 
-function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, onMove, parentId = null, depth = 0 }) {
+function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, parentId = null, depth = 0 }) {
   const [addingTo, setAddingTo] = useState(null)
   const children = tasks.filter((t) => t.parentId === parentId)
 
@@ -23,24 +23,26 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, onMove, parentId = nu
                 onMove(e.dataTransfer.getData('text/plain'), task.id)
               }}
               onClick={() => onToggle(task.id)}
-              className={`cursor-pointer ${task.done ? 'line-through text-gray-400' : ''}`}
+              className={`cursor-pointer text-stone-700 ${task.done ? 'line-through text-stone-400' : ''}`}
             >
               {task.title}
             </span>
 
           {tasks.some((t) => t.parentId === task.id) && (
-            <span className="ml-2 text-xs text-purple-500">
+            <span className="ml-2 text-xs font-medium text-[#B8892E]">
               ({getProgress(tasks, task.id)}%)
             </span>
           )}
 
-          <button onClick={() => onStar(task.id)} className="ml-2 text-gray-400 hover:text-purple-500">
+          <button onClick={() => onStar(task.id)} 
+          className="ml-2 text-[#D4AF37]/60 
+          hover:text-[#D4AF37]">
             {starredId === task.id ? '★' : '☆'}
           </button>
 
           <button
             onClick={() => setAddingTo(task.id)}
-            className="ml-2 text-gray-400 hover:text-purple-500"
+            className="ml-2 text-[#D4AF37]/60 hover:text-[#D4AF37]"
             >
             +
           </button>
@@ -73,6 +75,7 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, onMove, parentId = nu
           />
         </li>
       ))}
+      {counter}
     </ul>
   )
 }

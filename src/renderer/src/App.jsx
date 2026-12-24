@@ -2,6 +2,7 @@ import TaskTree from './TaskTree'
 import { initialTasks } from './tasks'
 import { useState,useEffect } from 'react'
 import Dashboard from './Dashboard'
+import Counter from './Counter'
 
 function App() {
   const [tasks, setTasks] = useState(() => {
@@ -25,7 +26,7 @@ function App() {
 
   function addTask(title, parentId = null) {
     const newTask = {
-      id: crypto.randomUUID(), title, parentId, done: false}
+      id: crypto.randomUUID(), title, parentId,count: 0, done: false}
       setTasks([...tasks, newTask])
   }
 
@@ -43,23 +44,37 @@ function App() {
     
      <div className="p-6">
       <div className="flex gap-2 mb-6">
-          <button onClick={() => setPage('dashboard')} className=" px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600">
+          <button onClick={() => setPage('dashboard')} 
+            className=" px-4 py-2  shadow-inner bg-gradient-to-b from-white to-[#FBF5E6]
+            text-[#D4AF37] rounded hover:bg-[#B5AF39]
+             border-[#D4AF37] font-semibold"
+            >
           Dashboard
           </button>
-          <button onClick={() => setPage('tasks')} className=" px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600">
+          <button onClick={() => setPage('tasks')} 
+            className=" px-4 py-2  shadow-inner bg-gradient-to-b from-white to-[#FBF5E6]
+            text-[#D4AF37] rounded hover:bg-[#B5AF39]
+            font-semibold"
+            >
             Tasks
           </button>
         </div>
-        <h1 className="text-3xl font-bold text-purple-500">Momentum</h1>
+       <h1 className="text-4xl font-semibold tracking-wide mb-6
+          bg-[linear-gradient(135deg,#B8892E_0%,#E2C26E_42%,#F6E3A8_50%,#E2C26E_58%,#B8892E_100%)]
+          bg-clip-text text-transparent">
+          Momentum
+        </h1>
      
      {page === 'dashboard' ?
       <>
-      <Dashboard tasks={tasks} starredId={starredId}/>
+      <Dashboard tasks={tasks} starredId={starredId}
+      />
       </>
        :
       <>
       <input
-        className="border rounded px-2 py-1 my-4 w-64"
+        className="border-2 border-[#D4AF37] rounded-lg px-3 py-2 my-4 w-64
+        focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/40"
         placeholder="New Task, then Enter"
         onKeyDown={(e) => {
           if (e.key === 'Enter' && e.target.value.trim()) {
@@ -80,7 +95,9 @@ function App() {
       <TaskTree 
       tasks={tasks} onToggle={toggleDone} 
       onAdd={addTask} onMove={moveTask} 
-      starredId={starredId} onStar={toggleStar}/>
+      starredId={starredId} onStar={toggleStar}
+      counter={<Counter/>}
+      />
       </>
       }
     </div>
