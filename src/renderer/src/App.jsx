@@ -54,7 +54,7 @@ function App() {
      
      {page === 'dashboard' ?
       <>
-      <Dashboard tasks={tasks}/>
+      <Dashboard tasks={tasks} starredId={starredId}/>
       </>
        :
       <>
