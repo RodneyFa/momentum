@@ -6,11 +6,13 @@ import React, { useState } from 'react'
 
 function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, parentId = null, depth = 0 }) {
   const [addingTo, setAddingTo] = useState(null)
-  const children = tasks.filter((t) => t.parentId === parentId)
+  const mothers = tasks.filter((t) => t.parentId === parentId)
 
   return (
+
+
     <ul>
-      {children.map((task) => (
+      {mothers.map((task) => (
         <li key={task.id} style={{ paddingLeft: depth * 20 }}>
 
               <span
@@ -28,12 +30,14 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, pare
               {task.title}
             </span>
 
+            {/* Display progress if the task has subtasks */}
           {tasks.some((t) => t.parentId === task.id) && (
             <span className="ml-2 text-xs font-medium text-[#B8892E]">
               ({getProgress(tasks, task.id)}%)
             </span>
           )}
 
+          {/* Star and Add buttons */}
           <button onClick={() => onStar(task.id)} 
           className="ml-2 text-[#D4AF37]/60 
           hover:text-[#D4AF37]">
@@ -62,7 +66,8 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, pare
               onBlur={() => setAddingTo(null)}
             />
           )}
-
+          
+          {/* Recursive call to render subtasks */}
           <TaskTree
             tasks={tasks}
             onToggle={onToggle}
