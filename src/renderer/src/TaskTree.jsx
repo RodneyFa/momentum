@@ -13,7 +13,8 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, pare
 
     <ul>
       {mothers.map((task) => (
-        <li key={task.id} style={{ paddingLeft: depth * 20 }}>
+        <li key={task.id} className="text-sm py-0.5" 
+        style={{ paddingLeft: depth * 12 }}>
 
               <span
               draggable
@@ -39,7 +40,7 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, pare
 
           {/* Star and Add buttons */}
           <button onClick={() => onStar(task.id)} 
-          className="ml-2 text-[#D4AF37]/60 
+          className="ml-1 text-[#D4AF37]/60 
           hover:text-[#D4AF37]">
             {starredId === task.id ? '★' : '☆'}
           </button>
@@ -54,7 +55,10 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, pare
           {addingTo === task.id && (
             <input
               autoFocus
-              className="block border rounded px-2 py-1 my-1 ml-5"
+              className="block w-full border-2 border-[#D4AF37]
+                        rounded-lg px-2 py-1 my-1 text-sm
+                        focus:outline-none focus:ring-2 
+                        focus:ring-[#D4AF37]/40"
               placeholder="Subtask, then Enter"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && e.target.value.trim()) {
@@ -64,9 +68,10 @@ function TaskTree({ tasks,onToggle,onAdd,onStar,starredId, counter, onMove, pare
                if (e.key === 'Escape') setAddingTo(null)
               }}
               onBlur={() => setAddingTo(null)}
+              
             />
           )}
-          
+
           {/* Recursive call to render subtasks */}
           <TaskTree
             tasks={tasks}
