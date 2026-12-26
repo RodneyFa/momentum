@@ -1,7 +1,7 @@
 import {useState,useEffect} from "react";
 
 
-function Counter({take,}) {
+function Counter({take,onSaveMarks, starredId}) {
   // value to be displayed in the counter
   const [mark, setMark] = useState([]);
 
@@ -30,7 +30,8 @@ function Counter({take,}) {
 
   // For Save button, save the counter value to localStorage
   function onSave() {
-    localStorage.setItem('counterValue', value)
+
+    onSaveMarks(mark, starredId)
   }
 
   const value = mark.reduce((acc, m) => acc + m.amount, 0)

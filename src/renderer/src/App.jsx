@@ -39,7 +39,7 @@ function App() {
 
   /* Move a task to a new parent, ensuring 
      it doesn't become its own ancestor */
-     
+
   function moveTask(id, newParentId) {
   // stop a task being dropped into itself or its own subtasks
   let p = newParentId
@@ -50,6 +50,19 @@ function App() {
   setTasks(tasks.map((t) => (t.id === id ? { ...t, parentId: newParentId } : t)))
 }
 
+  //Saving the marks to localStorage
+  function onSaveMarks(marks,starredId) {
+    
+    const updatedTasks = tasks.map((task) => {
+      if (task.id === starredId) {
+       return { ...task, taskMarks: [...(task.taskMarks ?? []), ...marks] }
+      }
+      console.log("Failure")
+      return task
+    })
+    setTasks(updatedTasks)
+    console.log(updatedTasks)
+  }
  return (
   <div className="p-3">
     <div className="flex gap-2 mb-3">
@@ -99,7 +112,7 @@ function App() {
           tasks={tasks} onToggle={toggleDone}
           onAdd={addTask} onMove={moveTask}
           starredId={starredId} onStar={toggleStar}
-          counter={<Counter />}
+          counter={<Counter onSaveMarks={onSaveMarks} starredId={starredId} />}
         />
       </>
       )}

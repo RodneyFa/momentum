@@ -1,5 +1,6 @@
 
 import {getProgress} from "./progress.js"
+import counterIcon from "./assets/counterIcon.ico"
 
 function Dashboard({tasks, starredId}) {
 
@@ -20,6 +21,13 @@ function Dashboard({tasks, starredId}) {
                 <div className="rounded-xl bg-white p-4 border border-[#D4AF37]/30 shadow-md mb-3">
                     <p className="font-semibold text-stone-700">
                     {tasks.find((t) => t.id === starredId)?.title}
+
+                    {/* Counter Icon */}
+                    <button
+                    className="transition hover:translate-x-[0.5px] 
+                    hover:-translate-y-[0.5px] hover:shadow-2xl">
+                        <img src={counterIcon} alt="Counter Icon" className="w-6 h-6 inline-block ml-2" />
+                    </button>
                     </p>
                     <p className="text-4xl font-semibold
                     bg-[linear-gradient(135deg,#B8892E_0%,#E2C26E_42%,#F6E3A8_50%,#E2C26E_58%,#B8892E_100%)]
