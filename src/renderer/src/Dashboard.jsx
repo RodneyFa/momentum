@@ -2,7 +2,7 @@
 import {getProgress} from "./progress.js"
 import counterIcon from "./assets/counterIcon.ico"
 
-function Dashboard({tasks, starredId}) {
+function Dashboard({tasks, starredId, onOpenCounter}) {
 
     const goals = tasks.filter(task => task.parentId === null)
     const leafTasks = tasks.filter(task => !tasks.some((t) => t.parentId === task.id))
@@ -25,7 +25,8 @@ function Dashboard({tasks, starredId}) {
                     {/* Counter Icon */}
                     <button
                     className="transition hover:translate-x-[0.5px] 
-                    hover:-translate-y-[0.5px] hover:shadow-2xl">
+                    hover:-translate-y-[0.5px] hover:shadow-2xl"
+                    onClick={() => onOpenCounter()}>
                         <img src={counterIcon} alt="Counter Icon" className="w-6 h-6 inline-block ml-2" />
                     </button>
                     </p>

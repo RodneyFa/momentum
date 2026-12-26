@@ -63,30 +63,53 @@ function App() {
     setTasks(updatedTasks)
     console.log(updatedTasks)
   }
+
+  //Opening Counter in Dashboard
+  function onOpenCounter() {
+    setPage('counter')
+  }
+
+  function backToDash(){
+    setPage('dashboard')
+  }
+
+
  return (
   <div className="p-3">
-    <div className="flex gap-2 mb-3">
-      <button onClick={() => setPage('dashboard')}
-        className="flex-1 px-3 py-1 text-sm font-semibold rounded shadow-inner
-          bg-gradient-to-b from-white to-[#FBF5E6] text-[#D4AF37]">
-        Dashboard
-      </button>
-      <button onClick={() => setPage('tasks')}
-        className="flex-1 px-3 py-1 text-sm font-semibold rounded shadow-inner
-          bg-gradient-to-b from-white to-[#FBF5E6] text-[#D4AF37]">
-        Tasks
-      </button>
-    </div>
 
-    <h1 className="text-2xl font-semibold tracking-wide mb-3
-      bg-[linear-gradient(135deg,#B8892E_0%,#E2C26E_42%,#F6E3A8_50%,#E2C26E_58%,#B8892E_100%)]
-      bg-clip-text text-transparent">
-      Momentum
-    </h1>
+     {page === 'counter' ? (
+            <Counter onSaveMarks={onSaveMarks} 
+                      starredId={starredId}
+                      backToDash ={backToDash} />
+          ) : (
+            <>
+          <div className="flex gap-2 mb-3">
+          <button onClick={() => setPage('dashboard')}
+            className="flex-1 px-3 py-1 text-sm font-semibold rounded shadow-inner
+              bg-gradient-to-b from-white to-[#FBF5E6] text-[#D4AF37]">
+            Dashboard
+          </button>
+          <button onClick={() => setPage('tasks')}
+            className="flex-1 px-3 py-1 text-sm font-semibold rounded shadow-inner
+              bg-gradient-to-b from-white to-[#FBF5E6] text-[#D4AF37]">
+            Tasks
+          </button>
+        </div>
 
-    {page === 'dashboard' ? (
-      <Dashboard tasks={tasks} starredId={starredId} />
-    ) : (
+        <h1 className="text-2xl font-semibold tracking-wide mb-3
+          bg-[linear-gradient(135deg,#B8892E_0%,#E2C26E_42%,#F6E3A8_50%,#E2C26E_58%,#B8892E_100%)]
+          bg-clip-text text-transparent">
+          Momentum
+        </h1>
+       </>
+     )}
+   
+
+    {page === 'dashboard' && (
+      <Dashboard tasks={tasks} starredId={starredId} onOpenCounter={onOpenCounter} />
+    )}
+    
+    {page === 'tasks' &&  (
       <>
         <input
           className="w-full border-2 border-[#D4AF37] rounded-lg px-2 py-1.5 mb-2 text-sm
@@ -116,8 +139,9 @@ function App() {
         />
       </>
       )}
-    </div>
+  </div>
   )
 }
+
 
 export default App
